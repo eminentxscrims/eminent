@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rules — FIRE CUP | EMINENT X Weekly Scrims</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071027;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#ff5a5f;
+      --whatsapp:#25D366;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      margin:0;
+      background:linear-gradient(180deg,var(--bg) 0%, #05121b 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    /* ===== Background video + overlay ===== */
+    #bgVideo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: cover;
+      z-index: -2;
+      pointer-events: none;
+      background-color: #000;
+    }
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.52);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .wrap{max-width:980px;margin:28px auto;padding:20px;position:relative;z-index:1}
+    header{display:flex;gap:16px;align-items:center;}
+    .banner{
+      width:96px;height:96px;border-radius:14px;
+      overflow:hidden;background:var(--card);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .banner img{width:100%;height:100%;object-fit:cover;}
+    h1{margin:0;font-size:1.6rem;}
+    .sub{color:var(--muted);margin-top:6px;}
+    nav.top{display:flex;gap:10px;margin-top:14px;}
+    .btn{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);
+      padding:8px 12px;border-radius:10px;
+      color:#d8e6f2;text-decoration:none;transition:0.2s;
+    }
+    .btn:hover{background:rgba(255,255,255,0.05);}
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent),#ff7b7f);
+      border:none;color:white;
+    }
+
+    /* Rules section */
+    main.rules-section {
+      margin-top: 30px;
+      background: var(--card);
+      padding: 24px 28px;
+      border-radius: 12px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.45);
+    }
+
+    h2 {
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      color: #e6eef6;
+      line-height: 1.6;
+    }
+    ul li {
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    ul li::before {
+      content: "•";
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 32px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width:720px){
+      .banner{width:64px;height:64px;}
+      .wrap{padding:14px;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Background video -->
+  <video id="bgVideo" autoplay muted loop playsinline>
+    <source src="assets/video2.mp4" type="video/mp4">
+  </video>
+  <div class="video-overlay"></div>
+
+  <!-- Header Section (same as Season 1) -->
+  <div class="wrap">
+    <header>
+      <div class="banner"><img src="assets/fireCupLogo.png" alt="FIRE CUP Logo"></div>
+      <div>
+        <h1>FIRE CUP — EMINENT X Weekly Scrims</h1>
+        <div class="sub">Season overview — 10 chapters planned. (Only Chapter 1 published)</div>
+        <nav class="top">
+          <a class="btn" href="index.html">Home</a>
+          <a class="btn primary" href="https://chat.whatsapp.com/HK0w8prJXtD3JCBsTWHgZz?mode=wwt" target="_blank">Join WhatsApp</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Rules Section -->
+    <main class="rules-section">
+      <h2>Official Rules</h2>
+      <ul>
+        <li>1️⃣ Each team must have exactly 4 registered players and up to 1 substitute.</li>
+        <li>2️⃣ Players must join the official WhatsApp group before the match schedule is released: 
+          <a href="https://chat.whatsapp.com/HK0w8prJXtD3JCBsTWHgZz?mode=wwt" target="_blank">Join Here</a>.
+        </li>
+        <li>3️⃣ Use of emulators, third-party tools, or unfair modifications is strictly prohibited.</li>
+        <li>4️⃣ Any form of teaming or cheating will lead to permanent disqualification.</li>
+        <li>5️⃣ Teams must be ready 15 minutes before match start; late joins will not be entertained.</li>
+        <li>6️⃣ Stream sniping or revealing live positions of other teams is banned.</li>
+        <li>7️⃣ In case of tie-breakers, total kills and placement points will decide rankings.</li>
+        <li>8️⃣ Respect admins and fellow players — toxicity, harassment, or hate speech will not be tolerated.</li>
+        <li>9️⃣ Decisions made by the tournament organizers are final.</li>
+        <li>🔟 By registering, all teams agree to these terms and understand they can be modified at any time.</li>
+      </ul>
+    </main>
+
+    <footer>
+      © 2025 FIRE CUP — EMINENT X Weekly Scrims • <a href="index.html">Back to Home</a>
+    </footer>
+  </div>
+
+  <script>
+    // Control background video speed
+    (function(){
+      const v = document.getElementById('bgVideo');
+      if(v){
+        v.playbackRate = 0.75; // smooth slow motion
+        v.addEventListener('loadedmetadata',()=>v.play().catch(()=>{}));
+      }
+    })();
+  </script>
+</body>
+</html>

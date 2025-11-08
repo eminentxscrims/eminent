@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Season 1 — EMINENT X Weekly Scrims</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071027;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#ff5a5f;
+      --whatsapp:#25D366;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+      margin:0;
+      background:linear-gradient(180deg,var(--bg) 0%, #05121b 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    /* ===== Background video + overlay ===== */
+    #bgVideo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: auto;
+      height: auto;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%,-50%);
+      object-fit: cover;
+      z-index: -2; /* behind everything */
+      pointer-events: none; /* allow clicks through video */
+      background-color: #000;
+    }
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.52); /* dark overlay for readability */
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .wrap{max-width:980px;margin:28px auto;padding:20px;position:relative;z-index:1}
+    header{display:flex;gap:16px;align-items:center;}
+    .banner{
+      width:96px;height:96px;border-radius:14px;
+      overflow:hidden;background:var(--card);
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .banner img{width:100%;height:100%;object-fit:cover;}
+    h1{margin:0;font-size:1.6rem;}
+    .sub{color:var(--muted);margin-top:6px;}
+
+    nav.top{display:flex;gap:10px;margin-top:14px;}
+    .btn{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);
+      padding:8px 12px;border-radius:10px;
+      color:#d8e6f2;text-decoration:none;transition:0.2s;
+    }
+    .btn:hover{background:rgba(255,255,255,0.05);}
+    .btn.primary{
+      background:linear-gradient(90deg,var(--accent),#ff7b7f);
+      border:none;color:white;
+    }
+
+    .content{margin-top:22px;}
+
+    /* Chapter Card */
+    .chapter-card{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      border:1px solid rgba(255,255,255,0.02);
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+    details{border-radius:8px;}
+    summary{
+      list-style:none;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:10px;
+      border-radius:8px;
+      transition:background 0.2s;
+    }
+    summary:hover{background:rgba(255,255,255,0.05);}
+    summary::-webkit-details-marker{display:none;}
+    .summary-left{display:flex;gap:12px;align-items:center;}
+    .chapter-thumb{
+      width:72px;height:72px;border-radius:10px;
+      overflow:hidden;background:#07101a;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .chapter-thumb img{width:100%;height:100%;object-fit:cover;}
+    .chapter-info{min-width:0;}
+    .chapter-title{font-weight:700;font-size:1.05rem;}
+    .chapter-meta{color:var(--muted);font-size:0.9rem;}
+    .chev{margin-left:auto;color:var(--muted);font-size:1.25rem;transition:transform .2s;}
+
+    .chapter-body{
+      padding:12px 14px 6px 14px;
+      border-top:1px solid rgba(255,255,255,0.05);
+    }
+    .team-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;}
+    .team-block{display:flex;gap:12px;align-items:center;}
+    .logo{
+      width:84px;height:84px;border-radius:10px;
+      overflow:hidden;background:#07101a;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .logo img{width:100%;height:100%;object-fit:cover;}
+    .meta{color:var(--muted);}
+    
+    /* Points Image */
+    .points-wrap{margin-top:18px;text-align:center;}
+    .points-img{
+      display:block;
+      width:58%;
+      max-width:650px;
+      margin:20px auto;
+      border-radius:10px;
+      box-shadow:0 6px 25px rgba(0,0,0,0.6);
+      transition:transform 0.25s ease, box-shadow 0.25s ease;
+      cursor:zoom-in;
+    }
+    .points-img:hover{
+      transform:scale(1.04);
+      box-shadow:0 10px 35px rgba(0,0,0,0.7);
+    }
+    .points-note{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:8px;
+    }
+
+    footer{
+      margin-top:30px;
+      color:var(--muted);
+      font-size:0.92rem;
+      text-align:center;
+    }
+
+    @media (max-width:720px){
+      .banner{width:64px;height:64px;}
+      .logo{width:64px;height:64px;}
+      .points-img{width:90%;}
+      .wrap{padding:12px;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Background video (ensure file at assets/video2.mp4) -->
+  <video id="bgVideo" autoplay muted loop playsinline>
+    <source src="assets/video2.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  <div class="video-overlay"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="banner"><img src="assets/fireCupLogo.png" alt="Season 1 banner"></div>
+      <div>
+        <h1>FIRE CUP — EMINENT X Weekly Scrims</h1>
+        <div class="sub">Season overview — 10 chapters planned. (Only Chapter 1 published)</div>
+        <nav class="top">
+          <a class="btn" href="index.html">Home</a>
+          <a class="btn" href="rules.html" target="_blank">Rules</a>
+          <a class="btn primary" href="https://chat.whatsapp.com/HK0w8prJXtD3JCBsTWHgZz?mode=wwt" target="_blank">Join WhatsApp</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="chapter-card">
+        <details id="chapter1" open>
+          <summary aria-controls="chapter1-body">
+            <div class="summary-left">
+              <div class="chapter-thumb"><img src="assets/logo.png" alt="Chapter 1"></div>
+              <div class="chapter-info">
+                <div class="chapter-title">Fire Cup - Chapter 1 </div>
+                <div class="chapter-meta">Match date: October 12, 2025 — Click to expand</div>
+              </div>
+            </div>
+            <div class="chev" aria-hidden>▾</div>
+          </summary>
+
+          <div id="chapter1-body" class="chapter-body">
+            <div class="team-row">
+              <div class="team-block">
+                <div class="logo"><img src="assets/logo.png" alt="Team Eminent logo"></div>
+                <div>
+                  <div style="font-weight:700">Winning Team</div>
+                  <div class="meta">Team Eminent</div>
+                </div>
+              </div>
+
+              <div class="team-block" style="text-align:center">
+                <div class="logo"><img src="assets/logo.png" alt="MVP Btb RockStar"></div>
+                <div class="meta">MVP</div>
+                <div style="font-weight:700">ShadowX</div>
+              </div>
+            </div>
+
+            <div class="points-wrap">
+  <!-- Link + image (primary attempt: assets/ss.png) -->
+  <a id="pointsLink" href="assets/pointsTable.png" target="_blank" title="Click to open full-size">
+    <img id="pointsImg" src="assets/pointsTable.png"
+         alt="Season 1 Points Table"
+         class="points-img"
+         onerror="this.style.display='none'; document.getElementById('pointsFallback').style.display='block';">
+  </a>
+
+  <div id="pointsFallback" class="points-note" style="display:none">
+    No custom stats image found. Upload your own image to <code>assets/ss.png</code>.
+  </div>
+
+  <div class="points-note">Tip: Click the image to view full-size.</div>
+</div>
+
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 EMINENT X Weekly Scrims • <a href="index.html">Back to Home</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Rotate chevron arrow for chapter open/close
+    document.querySelectorAll('details').forEach(d => {
+      const chev = d.querySelector('.chev');
+      d.addEventListener('toggle', () => {
+        chev.style.transform = d.open ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    });
+
+    // Ensure video playback rate and fallback behaviour
+    (function() {
+      const vid = document.getElementById('bgVideo');
+      // set a comfortable slower playback rate:
+      vid.playbackRate = 0.75; // change to 0.5 for slower cinematic
+      // ensure it plays (some browsers block autoplay until user interacts; muted should allow autoplay)
+      vid.addEventListener('loadedmetadata', () => {
+        vid.play().catch(()=>{/* autoplay blocked */});
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EMINENT X Weekly Scrims - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071027;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#ff5a5f;
+      --whatsapp:#25D366;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+      background:linear-gradient(180deg,var(--bg) 0%, #05121b 100%);
+      color:#e6eef6;
+      min-height:100vh;
+      position:relative;
+      overflow-x:hidden;
+    }
+
+    /* Background video + overlay (keep only one overlay element in body) */
+    #bgVideo {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      min-width: 100%;
+      min-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: cover;
+      z-index: -2;
+      pointer-events: none;
+      background-color: #000;
+    }
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Page container (content sits above video) */
+    .wrap{max-width:1100px;margin:30px auto;padding:20px;position:relative;z-index:1}
+
+    /* Header (matches season1 look) */
+    header{display:flex;gap:16px;align-items:center}
+    .logo{width:84px;height:84px;border-radius:14px;overflow:hidden;background:var(--card);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    .title-block{flex:1;min-width:0}
+    h1{font-size:1.6rem;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sub{color:var(--muted);margin-top:6px}
+
+    nav.top{display:flex;gap:10px;margin-top:12px}
+    .btn{
+      background:transparent;border:1px solid rgba(255,255,255,0.06);
+      padding:8px 12px;border-radius:10px;color:#d8e6f2;text-decoration:none;transition:background .18s;display:inline-flex;align-items:center;gap:8px
+    }
+    .btn:hover{background:rgba(255,255,255,0.04)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),#ff7b7f);border:none;color:#fff}
+
+    /* Make a large hero card similar to season1's chapter-card style */
+    .hero-card{
+      margin-top:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;
+      padding:18px;
+      box-shadow:0 12px 40px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .hero-text{color:var(--muted);line-height:1.5}
+
+    /* Hall of Fame wrapper with opaque card look (like season1's chapter-card) */
+    .hof-section{margin-top:28px}
+    .hof-card{
+      background: var(--card);
+      border-radius:16px;
+      padding:20px;
+      box-shadow:0 12px 40px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .hof-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(300px,1fr));gap:18px;margin-top:18px;align-items:start}
+    .season-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+      border-radius:12px;padding:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;
+      box-shadow:0 6px 20px rgba(2,6,23,0.45);transition:transform .18s;border:1px solid rgba(255,255,255,0.02);
+    }
+    .season-card:hover{transform:translateY(-6px)}
+    .season-banner{width:100%;height:140px;border-radius:10px;overflow:hidden;background:#07101a;display:flex;align-items:center;justify-content:center}
+    .season-banner img{width:100%;height:100%;object-fit:cover}
+    .season-title{margin-top:12px;font-weight:700}
+    .season-sub{color:var(--muted);font-size:0.92rem;margin-top:6px}
+
+    /* Footer */
+    footer{text-align:center;color:var(--muted);margin-top:26px;font-size:0.92rem}
+
+    /* Responsive tweaks */
+    @media (max-width:860px){
+      .logo{width:72px;height:72px}
+      h1{font-size:1.25rem}
+    }
+    @media (max-width:520px){
+      .hof-grid{grid-template-columns:1fr}
+      .wrap{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <!-- background video: update path/name if needed -->
+  <video id="bgVideo" autoplay muted loop playsinline>
+    <source src="assets/starting.mp4" type="video/mp4">
+    <!-- fallback -->
+  </video>
+  <div class="video-overlay"></div>
+
+  <div class="wrap">
+    <!-- Header (same style as season1) -->
+    <header>
+      <div class="logo"><img src="assets/logo.png" alt="EMINENT Logo"></div>
+      <div class="title-block">
+        <h1>EMINENT X Weekly Scrims</h1>
+        <div class="sub">Official FreeFire Tournament • Play Fair • Win Glory</div>
+        <nav class="top" aria-label="top navigation">
+          <a class="btn" href="index.html">Hall of Fame</a>
+          <a class="btn" href="season1.html">Season 1</a>
+          <a class="btn" href="rules.html" target="_blank">Rules</a>
+          <a class="btn primary" href="https://chat.whatsapp.com/HK0w8prJXtD3JCBsTWHgZz?mode=wwt" target="_blank">Join WhatsApp</a>
+        </nav>
+      </div>
+      <div style="text-align:right;min-width:160px">
+        <div style="font-weight:700">Contact</div>
+        <div style="color:var(--muted);margin-top:6px">Phone: +91 8446139168</div>
+      </div>
+    </header>
+
+    <!-- Intro hero in opaque card -->
+    <div class="hero-card">
+      <p class="hero-text">
+        Welcome to the <strong>EMINENT X Weekly Scrims</strong> — community-driven FreeFire scrims where teams battle weekly.
+        Click a Season banner below to view chapters, winners, MVPs and the points table.
+      </p>
+    </div>
+
+    <!-- Hall of Fame as large opaque card (same feel as season1) -->
+    <section class="hof-section">
+      <h2 style="margin:8px 0 12px 6px">Hall of Fame</h2>
+
+      <div class="hof-card">
+        <div class="hof-grid">
+          <!-- Season 1 card (click opens season1.html) -->
+          <a class="season-card" href="season1.html" target="_blank" aria-label="Open Season 1">
+            <div class="season-banner"><img src="assets/fireCupBanner.png" alt="Season 1 Banner"></div>
+            <div class="season-title">Season 1</div>
+            <div class="season-sub">Starting November 2025 • 10 chapters planned</div>
+          </a>
+
+          <!-- Upcoming season card -->
+          <div class="season-card" aria-hidden="true" style="opacity:0.85;">
+            <div class="season-banner" style="display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600">
+              Coming Soon
+            </div>
+            <div class="season-title">Season 2</div>
+            <div class="season-sub">Planned</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 EMINENT X Weekly Scrims • Built with ❤️ for the FreeFire community.</p>
+    </footer>
+  </div>
+
+  <script>
+    // Slightly slow background video for cinematic look
+    (function(){
+      const v = document.getElementById('bgVideo');
+      if (!v) return;
+      v.playbackRate = 0.75;
+      v.addEventListener('loadedmetadata', ()=>v.play().catch(()=>{}));
+    })();
+  </script>
+</body>
+</html>
